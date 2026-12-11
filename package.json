@@ -22,7 +22,7 @@
     "@abaplint/cli": "^2.120.120",
     "@abaplint/runtime": "^2.14.40",
     "@abaplint/transpiler-cli": "^2.14.40",
-    "open-abap-core": "github:open-abap/open-abap-core#0c495ec0d059be72adc76b97848c6cc5ad8a1fe8",
+    "open-abap-core": "github:open-abap/open-abap-core#73e0289030c33db171ef4f5b038d8251eb26d5ed",
     "open-abap-xco": "github:open-abap/open-abap-xco#1bd58800c12e7abd051ec79ef9420f2e1098d5f4",
     "rimraf": "^6.1.4"
   }
