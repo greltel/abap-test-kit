@@ -19,11 +19,11 @@
     "ci": "npm run lint && npm test"
   },
   "devDependencies": {
-    "@abaplint/cli": "^2.120.120",
-    "@abaplint/runtime": "^2.14.40",
-    "@abaplint/transpiler-cli": "^2.14.40",
+    "@abaplint/cli": "^2.120.142",
+    "@abaplint/runtime": "^2.15.1",
+    "@abaplint/transpiler-cli": "^2.15.1",
     "open-abap-core": "github:open-abap/open-abap-core#73e0289030c33db171ef4f5b038d8251eb26d5ed",
-    "open-abap-xco": "github:open-abap/open-abap-xco#1bd58800c12e7abd051ec79ef9420f2e1098d5f4",
+    "open-abap-xco": "github:open-abap/open-abap-xco#9e831b0662a1d7e233ab57c40ac23fdbec37674b",
     "rimraf": "^6.1.4"
   }
 }
