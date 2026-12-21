@@ -847,7 +847,7 @@ CLASS ltc_stub IMPLEMENTATION.
 
   METHOD when_no_check_then_accepted.
     DATA(was_raised) = abap_false.
-    stub->when( 'COUNT_OPEN' )->raises( NEW zcx_atk( problem = zcx_atk=>internal_error ) ).
+    stub->when( 'COUNT_OPEN' )->raises( NEW zcx_atk( zcx_atk=>internal_error ) ).
 
     TRY.
         orders->count_open( ).
@@ -894,7 +894,7 @@ CLASS ltc_stub IMPLEMENTATION.
     DATA(rule) = stub->when( 'COUNT_OPEN' )->returns( 1 ).
 
     TRY.
-        rule->raises( NEW zcx_atk( problem = zcx_atk=>internal_error ) ).
+        rule->raises( NEW zcx_atk( zcx_atk=>internal_error ) ).
         cl_abap_unit_assert=>fail( `A rule cannot both return and raise` ).
       CATCH zcx_atk INTO DATA(error).
         cl_abap_unit_assert=>assert_equals( act = error->problem
@@ -906,7 +906,7 @@ CLASS ltc_stub IMPLEMENTATION.
 
   METHOD when_return_after_raise_raises.
     DATA(rule) = stub->when( 'COUNT_OPEN' ).
-    rule->raises( NEW zcx_atk( problem = zcx_atk=>internal_error ) ).
+    rule->raises( NEW zcx_atk( zcx_atk=>internal_error ) ).
 
     TRY.
         rule->returns( 1 ).
@@ -1038,7 +1038,7 @@ CLASS ltc_parameter_shapes IMPLEMENTATION.
 
   METHOD when_sets_after_raises_raises.
     DATA(rule) = stub->when( 'SPLIT_NAME' ).
-    rule->raises( NEW zcx_atk( problem = zcx_atk=>internal_error ) ).
+    rule->raises( NEW zcx_atk( zcx_atk=>internal_error ) ).
 
     TRY.
         rule->sets( parameter = 'FIRST_NAME' value = `Ada` ).
@@ -1812,7 +1812,7 @@ CLASS ltc_mock IMPLEMENTATION.
   METHOD when_expected_then_raises.
     DATA(was_raised) = abap_false.
     DATA(mock_orders) = mock_of( 'ZIF_ATK_TEST_ORDERS' ).
-    mock_orders->expect_call( 'COUNT_OPEN' )->raises( NEW zcx_atk( problem = zcx_atk=>internal_error ) ).
+    mock_orders->expect_call( 'COUNT_OPEN' )->raises( NEW zcx_atk( zcx_atk=>internal_error ) ).
     DATA(orders) = CAST zif_atk_test_orders( mock_orders->instance( ) ).
 
     TRY.
